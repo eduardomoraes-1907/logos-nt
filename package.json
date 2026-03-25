@@ -1,8 +1,4 @@
 {
   "name": "logos-nt",
-  "version": "1.0.0",
-  "scripts": {
-    "dev": "vercel dev",
-    "build": "echo 'static'"
-  }
+  "version": "1.0.0"
 }

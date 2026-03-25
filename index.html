@@ -4,321 +4,73 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Λόγος — Análise do Grego NT</title>
-<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Cinzel:wght@400;600;700&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Cinzel:wght@400;600;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
 :root {
-  --navy: #1a2d4a;
-  --navy2: #243d5c;
-  --gold: #c9952a;
-  --goldL: #e8c86a;
-  --crimson: #8b1a1a;
-  --parch: #f7eedc;
-  --parchD: #eddfc4;
-  --ink: #1a1209;
-  --inkL: #3d2b0e;
-  --border: #c4a96e;
-  --shadow: rgba(26,18,9,0.14);
+  --navy: #1a2d4a; --navy2: #243d5c; --gold: #c9952a; --goldL: #e8c86a;
+  --crimson: #8b1a1a; --parch: #f7eedc; --parchD: #eddfc4;
+  --ink: #1a1209; --inkL: #3d2b0e; --border: #c4a96e; --shadow: rgba(26,18,9,0.14);
 }
-
-body {
-  background: var(--parch);
-  color: var(--ink);
-  font-family: 'Source Serif 4', Georgia, serif;
-  min-height: 100vh;
-}
-
-/* ── HEADER ── */
-header {
-  background: linear-gradient(160deg, #0d1b2e 0%, var(--navy) 60%, #0f2035 100%);
-  padding: 2rem 1.5rem 1.6rem;
-  text-align: center;
-  border-bottom: 3px solid var(--gold);
-}
-header h1 {
-  font-family: 'Cinzel', serif;
-  color: var(--goldL);
-  font-size: clamp(1.5rem, 4vw, 2.4rem);
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-shadow: 0 2px 24px rgba(201,149,42,0.35);
-}
-header p {
-  font-family: 'Cinzel', serif;
-  color: rgba(232,200,106,0.5);
-  font-size: 0.65rem;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-  margin-top: 0.5rem;
-}
-
-/* ── LAYOUT ── */
+body { background: var(--parch); color: var(--ink); font-family: 'Source Serif 4', Georgia, serif; min-height: 100vh; }
+header { background: linear-gradient(160deg, #0d1b2e 0%, var(--navy) 60%, #0f2035 100%); padding: 2rem 1.5rem 1.6rem; text-align: center; border-bottom: 3px solid var(--gold); }
+header h1 { font-family: 'Cinzel', serif; color: var(--goldL); font-size: clamp(1.5rem, 4vw, 2.4rem); font-weight: 700; letter-spacing: 0.1em; text-shadow: 0 2px 24px rgba(201,149,42,0.35); }
+header p { font-family: 'Cinzel', serif; color: rgba(232,200,106,0.5); font-size: 0.65rem; letter-spacing: 0.28em; text-transform: uppercase; margin-top: 0.5rem; }
 main { max-width: 900px; margin: 0 auto; padding: 2rem 1.2rem 5rem; }
-
-/* ── INPUT CARD ── */
-.input-card {
-  background: rgba(255,255,255,0.6);
-  border: 1.5px solid var(--border);
-  border-radius: 6px;
-  padding: 1.6rem;
-  margin-bottom: 1.8rem;
-  box-shadow: 0 4px 28px var(--shadow);
-}
-.card-label {
-  font-family: 'Cinzel', serif;
-  font-size: 0.62rem;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-  color: var(--crimson);
-  margin-bottom: 1rem;
-}
+.input-card { background: rgba(255,255,255,0.6); border: 1.5px solid var(--border); border-radius: 6px; padding: 1.6rem; margin-bottom: 1.8rem; box-shadow: 0 4px 28px var(--shadow); }
+.card-label { font-family: 'Cinzel', serif; font-size: 0.62rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--crimson); margin-bottom: 1rem; }
 .tabs { display: flex; border-bottom: 2px solid var(--border); margin-bottom: 1.1rem; }
-.tab {
-  font-family: 'Cinzel', serif;
-  font-size: 0.68rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  padding: 0.5rem 1rem;
-  border: none;
-  background: transparent;
-  color: var(--inkL);
-  cursor: pointer;
-  border-bottom: 2.5px solid transparent;
-  margin-bottom: -2px;
-  transition: color 0.18s;
-}
+.tab { font-family: 'Cinzel', serif; font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; padding: 0.5rem 1rem; border: none; background: transparent; color: var(--inkL); cursor: pointer; border-bottom: 2.5px solid transparent; margin-bottom: -2px; transition: color 0.18s; }
 .tab.active { color: var(--crimson); font-weight: 700; border-bottom-color: var(--crimson); }
-
 .tab-panel { display: none; }
 .tab-panel.active { display: block; }
-
 .row { display: flex; gap: 0.8rem; flex-wrap: wrap; }
 .col2 { flex: 2; min-width: 130px; }
 .col1 { flex: 1; min-width: 78px; }
-
-label {
-  display: block;
-  font-family: 'Cinzel', serif;
-  font-size: 0.58rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--inkL);
-  opacity: 0.75;
-  margin-bottom: 0.3rem;
-}
-select, input[type="number"], input[type="text"] {
-  width: 100%;
-  background: rgba(255,255,255,0.8);
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  padding: 0.52rem 0.65rem;
-  font-family: 'Source Serif 4', serif;
-  font-size: 0.92rem;
-  color: var(--ink);
-  outline: none;
-  transition: border-color 0.18s, box-shadow 0.18s;
-}
-select:focus, input:focus {
-  border-color: var(--gold);
-  box-shadow: 0 0 0 3px rgba(201,149,42,0.15);
-}
-textarea {
-  width: 100%;
-  background: rgba(255,255,255,0.8);
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  padding: 0.7rem 0.75rem;
-  font-family: 'IM Fell English', 'Georgia', serif;
-  font-size: 1.15rem;
-  color: var(--ink);
-  line-height: 1.85;
-  resize: vertical;
-  min-height: 88px;
-  outline: none;
-  transition: border-color 0.18s, box-shadow 0.18s;
-}
+label { display: block; font-family: 'Cinzel', serif; font-size: 0.58rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--inkL); opacity: 0.75; margin-bottom: 0.3rem; }
+select, input[type="number"], input[type="text"] { width: 100%; background: rgba(255,255,255,0.85); border: 1px solid var(--border); border-radius: 4px; padding: 0.52rem 0.65rem; font-family: 'Source Serif 4', serif; font-size: 0.92rem; color: var(--ink); outline: none; transition: border-color 0.18s, box-shadow 0.18s; }
+select:focus, input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,149,42,0.15); }
+textarea { width: 100%; background: rgba(255,255,255,0.85); border: 1px solid var(--border); border-radius: 4px; padding: 0.7rem 0.75rem; font-family: 'IM Fell English', Georgia, serif; font-size: 1.15rem; color: var(--ink); line-height: 1.85; resize: vertical; min-height: 88px; outline: none; transition: border-color 0.18s; }
 textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,149,42,0.15); }
 textarea::placeholder { color: #b09a72; font-style: italic; }
-
-/* ── BUTTON ── */
-.btn-analyze {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.55rem;
-  width: 100%;
-  margin-top: 1.1rem;
-  padding: 0.85rem 1.5rem;
-  background: linear-gradient(135deg, var(--navy), var(--navy2));
-  color: var(--goldL);
-  border: 1.5px solid rgba(201,149,42,0.45);
-  border-radius: 4px;
-  font-family: 'Cinzel', serif;
-  font-size: 0.76rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: all 0.22s;
-  box-shadow: 0 3px 14px rgba(26,18,9,0.18);
-}
-.btn-analyze:hover:not(:disabled) {
-  background: linear-gradient(135deg, var(--navy2), #2e5070);
-  border-color: var(--gold);
-  transform: translateY(-1px);
-  box-shadow: 0 6px 22px rgba(26,18,9,0.22);
-}
+.btn-analyze { display: flex; align-items: center; justify-content: center; gap: 0.55rem; width: 100%; margin-top: 1.1rem; padding: 0.85rem 1.5rem; background: linear-gradient(135deg, var(--navy), var(--navy2)); color: var(--goldL); border: 1.5px solid rgba(201,149,42,0.45); border-radius: 4px; font-family: 'Cinzel', serif; font-size: 0.76rem; letter-spacing: 0.22em; text-transform: uppercase; cursor: pointer; transition: all 0.22s; box-shadow: 0 3px 14px rgba(26,18,9,0.18); }
+.btn-analyze:hover:not(:disabled) { background: linear-gradient(135deg, var(--navy2), #2e5070); border-color: var(--gold); transform: translateY(-1px); }
 .btn-analyze:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
-
-/* ── SPINNER ── */
-.spinner {
-  width: 15px; height: 15px;
-  border: 2px solid rgba(232,200,106,0.25);
-  border-top-color: var(--goldL);
-  border-radius: 50%;
-  animation: spin 0.75s linear infinite;
-  flex-shrink: 0;
-}
+.spinner { width: 15px; height: 15px; border: 2px solid rgba(232,200,106,0.25); border-top-color: var(--goldL); border-radius: 50%; animation: spin 0.75s linear infinite; flex-shrink: 0; }
 @keyframes spin { to { transform: rotate(360deg); } }
-
-/* ── ERROR ── */
-.error-box {
-  background: rgba(139,26,26,0.07);
-  border: 1px solid rgba(139,26,26,0.3);
-  border-radius: 4px;
-  padding: 0.85rem 1rem;
-  color: var(--crimson);
-  font-size: 0.87rem;
-  margin-bottom: 1.2rem;
-  word-break: break-word;
-}
-
-/* ── RESULT CARDS ── */
-.result-card {
-  background: rgba(255,255,255,0.55);
-  border: 1.5px solid var(--border);
-  border-radius: 6px;
-  margin-bottom: 1.3rem;
-  overflow: hidden;
-  box-shadow: 0 3px 18px var(--shadow);
-  animation: fadeUp 0.4s ease both;
-}
+.error-box { background: rgba(139,26,26,0.07); border: 1px solid rgba(139,26,26,0.3); border-radius: 4px; padding: 0.85rem 1rem; color: var(--crimson); font-size: 0.87rem; margin-bottom: 1.2rem; word-break: break-word; white-space: pre-wrap; }
+.result-card { background: rgba(255,255,255,0.55); border: 1.5px solid var(--border); border-radius: 6px; margin-bottom: 1.3rem; overflow: hidden; box-shadow: 0 3px 18px var(--shadow); animation: fadeUp 0.4s ease both; }
 @keyframes fadeUp { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
-.result-card:nth-child(2) { animation-delay: 0.05s; }
-.result-card:nth-child(3) { animation-delay: 0.10s; }
-.result-card:nth-child(4) { animation-delay: 0.15s; }
-.result-card:nth-child(5) { animation-delay: 0.20s; }
-.result-card:nth-child(6) { animation-delay: 0.25s; }
-.result-card:nth-child(7) { animation-delay: 0.30s; }
-.result-card:nth-child(8) { animation-delay: 0.35s; }
-
-.rcard-header {
-  background: linear-gradient(135deg, var(--navy), #1e3454);
-  color: var(--goldL);
-  padding: 0.7rem 1.1rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-family: 'Cinzel', serif;
-  font-size: 0.64rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-}
+.rcard-header { background: linear-gradient(135deg, var(--navy), #1e3454); color: var(--goldL); padding: 0.7rem 1.1rem; display: flex; justify-content: space-between; align-items: center; font-family: 'Cinzel', serif; font-size: 0.64rem; letter-spacing: 0.2em; text-transform: uppercase; }
 .rcard-body { padding: 1.1rem; }
-
-/* ── VERSE ── */
-.verse-ref {
-  font-family: 'Cinzel', serif;
-  font-size: 0.62rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--crimson);
-  text-align: center;
-  margin-bottom: 0.4rem;
-}
-.verse-greek {
-  font-family: 'IM Fell English', Georgia, serif;
-  font-size: 1.25rem;
-  line-height: 1.95;
-  text-align: center;
-  font-style: italic;
-  padding-bottom: 0.5rem;
-  border-bottom: 1px solid var(--parchD);
-}
-
-/* ── TABLE ── */
+.verse-ref { font-family: 'Cinzel', serif; font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--crimson); text-align: center; margin-bottom: 0.4rem; }
+.verse-greek { font-family: 'IM Fell English', Georgia, serif; font-size: 1.25rem; line-height: 1.95; text-align: center; font-style: italic; padding-bottom: 0.5rem; border-bottom: 1px solid var(--parchD); }
 .morph-table { width: 100%; border-collapse: collapse; font-size: 0.79rem; }
-.morph-table th {
-  font-family: 'Cinzel', serif;
-  font-size: 0.54rem;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-  color: var(--crimson);
-  padding: 0.35rem 0.5rem;
-  text-align: left;
-  border-bottom: 2px solid var(--border);
-  background: rgba(139,26,26,0.04);
-}
-.morph-table td {
-  padding: 0.34rem 0.5rem;
-  border-bottom: 1px solid rgba(196,169,110,0.2);
-  vertical-align: top;
-  line-height: 1.45;
-}
+.morph-table th { font-family: 'Cinzel', serif; font-size: 0.54rem; letter-spacing: 0.13em; text-transform: uppercase; color: var(--crimson); padding: 0.35rem 0.5rem; text-align: left; border-bottom: 2px solid var(--border); background: rgba(139,26,26,0.04); }
+.morph-table td { padding: 0.34rem 0.5rem; border-bottom: 1px solid rgba(196,169,110,0.2); vertical-align: top; line-height: 1.45; }
 .morph-table tr:hover td { background: rgba(201,149,42,0.05); }
 .gk { font-family: 'IM Fell English', serif; font-style: italic; font-size: 0.96rem; }
-.badge {
-  display: inline-block;
-  padding: 0.09rem 0.32rem;
-  border-radius: 3px;
-  font-size: 0.6rem;
-  font-family: 'Cinzel', serif;
-  letter-spacing: 0.07em;
-}
+.badge { display: inline-block; padding: 0.09rem 0.32rem; border-radius: 3px; font-size: 0.6rem; font-family: 'Cinzel', serif; letter-spacing: 0.07em; }
 .badge-parse { background: rgba(26,45,74,0.1); color: var(--navy); }
 .badge-ln { background: rgba(201,149,42,0.12); color: #7a5a10; }
-
-/* ── PROSE ── */
-.prose p {
-  font-size: 0.91rem;
-  line-height: 1.85;
-  color: var(--inkL);
-  margin-bottom: 0.6rem;
-}
+.prose p { font-size: 0.91rem; line-height: 1.85; color: var(--inkL); margin-bottom: 0.6rem; }
 .prose p:last-child { margin-bottom: 0; }
-
-/* ── FOOTER ── */
-footer {
-  text-align: center;
-  padding: 1.8rem 1rem;
-  font-family: 'Cinzel', serif;
-  font-size: 0.65rem;
-  letter-spacing: 0.18em;
-  color: #9a7f55;
-  border-top: 1px solid var(--parchD);
-}
-
-@media (max-width: 580px) {
-  .morph-table { font-size: 0.73rem; }
-  .row { flex-direction: column; }
-}
+footer { text-align: center; padding: 1.8rem 1rem; font-family: 'Cinzel', serif; font-size: 0.65rem; letter-spacing: 0.18em; color: #9a7f55; border-top: 1px solid var(--parchD); }
+@media (max-width: 580px) { .morph-table { font-size: 0.73rem; } .row { flex-direction: column; } }
 </style>
 </head>
 <body>
-
 <header>
   <h1>Λόγος — Análise do Grego NT</h1>
-  <p>Speech Acts &middot; Porter &middot; Morfologia &middot; BDAG / Louw-Nida</p>
+  <p>Speech Acts · Porter · Morfologia · BDAG / Louw-Nida</p>
 </header>
-
 <main>
   <div class="input-card">
     <div class="card-label">Texto para análise</div>
     <div class="tabs">
-      <button class="tab active" data-tab="ref" onclick="switchTab('ref',this)">Por Referência</button>
-      <button class="tab" data-tab="text" onclick="switchTab('text',this)">Colar Grego</button>
+      <button class="tab active" onclick="switchTab('ref',this)">Por Referência</button>
+      <button class="tab" onclick="switchTab('text',this)">Colar Grego</button>
     </div>
-
     <div class="tab-panel active" id="panel-ref">
       <div class="row">
         <div class="col2">
@@ -336,17 +88,10 @@ footer {
             <option>Judas</option><option>Apocalipse</option>
           </select>
         </div>
-        <div class="col1">
-          <label>Capítulo</label>
-          <input type="number" id="chapter" value="3" min="1" max="28">
-        </div>
-        <div class="col1">
-          <label>Versículo</label>
-          <input type="number" id="verse" value="16" min="1" max="99">
-        </div>
+        <div class="col1"><label>Capítulo</label><input type="number" id="chapter" value="3" min="1" max="28"></div>
+        <div class="col1"><label>Versículo</label><input type="number" id="verse" value="16" min="1" max="99"></div>
       </div>
     </div>
-
     <div class="tab-panel" id="panel-text">
       <textarea id="greek-input" placeholder="Cole o texto grego aqui… ex: Οὕτως γὰρ ἠγάπησεν ὁ θεὸς τὸν κόσμον…"></textarea>
       <div style="margin-top:0.65rem">
@@ -354,18 +99,15 @@ footer {
         <input type="text" id="custom-ref" placeholder="ex: João 3.16">
       </div>
     </div>
-
     <button class="btn-analyze" id="btn" onclick="doAnalyze()">
       <span id="btn-icon">✦</span>
       <span id="btn-text">Analisar</span>
     </button>
   </div>
-
   <div id="error-box" class="error-box" style="display:none"></div>
   <div id="results"></div>
 </main>
-
-<footer>Λόγος &middot; Análise Exegética do NT Grego &middot; Porter &middot; Austin/Searle &middot; BDAG &middot; Louw-Nida</footer>
+<footer>Λόγος · Análise Exegética do NT Grego · Porter · Austin/Searle · BDAG · Louw-Nida</footer>
 
 <script>
 let currentTab = 'ref';
@@ -382,13 +124,8 @@ function setLoading(on) {
   const btn = document.getElementById('btn');
   btn.disabled = on;
   const ico = document.getElementById('btn-icon');
-  if (on) {
-    ico.className = 'spinner';
-    ico.textContent = '';
-  } else {
-    ico.className = '';
-    ico.textContent = '✦';
-  }
+  if (on) { ico.className = 'spinner'; ico.textContent = ''; }
+  else { ico.className = ''; ico.textContent = '✦'; }
   document.getElementById('btn-text').textContent = on ? 'Analisando…' : 'Analisar';
 }
 
@@ -402,94 +139,51 @@ function hideError() { document.getElementById('error-box').style.display = 'non
 async function doAnalyze() {
   hideError();
   document.getElementById('results').innerHTML = '';
-
   let body;
   if (currentTab === 'ref') {
-    body = {
-      reference: document.getElementById('book').value + ' ' + document.getElementById('chapter').value + '.' + document.getElementById('verse').value,
-      isRef: true,
-      greekText: ''
-    };
+    body = { reference: document.getElementById('book').value + ' ' + document.getElementById('chapter').value + '.' + document.getElementById('verse').value, isRef: true, greekText: '' };
   } else {
     const gk = document.getElementById('greek-input').value.trim();
     if (!gk) { showError('Cole o texto grego antes de analisar.'); return; }
-    body = {
-      reference: document.getElementById('custom-ref').value.trim() || 'Texto personalizado',
-      isRef: false,
-      greekText: gk
-    };
+    body = { reference: document.getElementById('custom-ref').value.trim() || 'Texto personalizado', isRef: false, greekText: gk };
   }
-
   setLoading(true);
   try {
-    const res = await fetch('/api/analyze', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(body)
-    });
+    const res = await fetch('/api/analyze', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
     const data = await res.json();
     if (!res.ok || data.error) throw new Error(data.error || 'Erro desconhecido');
     renderResults(data);
-  } catch(e) {
-    showError(e.message);
-  } finally {
-    setLoading(false);
-  }
+  } catch(e) { showError(e.message); }
+  finally { setLoading(false); }
 }
 
-function sec(title, icon, bodyHTML) {
-  return `<div class="result-card">
-    <div class="rcard-header"><span>${title}</span><span>${icon}</span></div>
-    <div class="rcard-body">${bodyHTML}</div>
-  </div>`;
+function sec(title, icon, bodyHTML, delay) {
+  return `<div class="result-card" style="animation-delay:${delay}s"><div class="rcard-header"><span>${title}</span><span>${icon}</span></div><div class="rcard-body">${bodyHTML}</div></div>`;
 }
-
 function prose(text) {
   if (!text) return '';
   return '<div class="prose">' + text.split(/\n+/).filter(Boolean).map(p =>
-    '<p>' + p.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\*(.*?)\*/g, '<em>$1</em>') + '</p>'
+    '<p>' + p.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/\*(.*?)\*/g,'<em>$1</em>') + '</p>'
   ).join('') + '</div>';
 }
-
 function renderResults(d) {
   let html = '';
-
-  // Verse
-  html += sec('Texto Grego', '📜', `
-    <div class="verse-ref">${d.referencia || ''}</div>
-    <div class="verse-greek">${d.texto_grego || ''}</div>
-  `);
-
-  // Morphology table
+  html += sec('Texto Grego','📜',`<div class="verse-ref">${d.referencia||''}</div><div class="verse-greek">${d.texto_grego||''}</div>`,0);
   if (d.palavras && d.palavras.length) {
-    let rows = d.palavras.map((w, i) => `
-      <tr style="background:${i%2?'rgba(201,149,42,0.03)':'transparent'}">
-        <td><span class="gk">${w.palavra||''}</span></td>
-        <td style="font-style:italic;font-size:0.74rem;opacity:0.65">${w.transliteracao||''}</td>
-        <td><span class="badge badge-parse">${w.parse||''}</span></td>
-        <td>${w.lexema||''}</td>
-        <td>${w.traducao||''}</td>
-        <td><span class="badge badge-ln">${w.ln||w.dominio_louw_nida||''}</span></td>
-        <td style="font-size:0.74rem;opacity:0.72">${w.bdag||w.glossa_bdag||''}</td>
-      </tr>`).join('');
-    html += sec('Morfologia · BDAG · Louw-Nida', '🔍', `
-      <div style="overflow-x:auto">
-        <table class="morph-table">
-          <thead><tr>
-            <th>Palavra</th><th>Translit.</th><th>Parse</th>
-            <th>Lexema</th><th>Tradução</th><th>LN</th><th>BDAG</th>
-          </tr></thead>
-          <tbody>${rows}</tbody>
-        </table>
-      </div>`);
+    const rows = d.palavras.map((w,i) => `<tr style="background:${i%2?'rgba(201,149,42,0.03)':'transparent'}">
+      <td><span class="gk">${w.palavra||''}</span></td>
+      <td style="font-style:italic;font-size:0.74rem;opacity:0.65">${w.transliteracao||''}</td>
+      <td><span class="badge badge-parse">${w.parse||''}</span></td>
+      <td>${w.lexema||''}</td><td>${w.traducao||''}</td>
+      <td><span class="badge badge-ln">${w.ln||w.dominio_louw_nida||''}</span></td>
+      <td style="font-size:0.74rem;opacity:0.72">${w.bdag||w.glossa_bdag||''}</td></tr>`).join('');
+    html += sec('Morfologia · BDAG · Louw-Nida','🔍',`<div style="overflow-x:auto"><table class="morph-table"><thead><tr><th>Palavra</th><th>Translit.</th><th>Parse</th><th>Lexema</th><th>Tradução</th><th>LN</th><th>BDAG</th></tr></thead><tbody>${rows}</tbody></table></div>`,0.05);
   }
-
-  html += sec('Aspecto Verbal — Stanley E. Porter', '⚡', prose(d.aspecto_verbal));
-  html += sec('Atos de Fala — Austin / Searle', '🗣️', prose(d.atos_de_fala));
-  html += sec('Proeminência Discursiva — Porter', '✦', prose(d.proeminencia));
-  html += sec('Análise Sintática', '🏛️', prose(d.sintaxe));
-  html += sec('Síntese Exegética', '📖', prose(d.sintese));
-
+  html += sec('Aspecto Verbal — Stanley E. Porter','⚡',prose(d.aspecto_verbal),0.10);
+  html += sec('Atos de Fala — Austin / Searle','🗣️',prose(d.atos_de_fala),0.15);
+  html += sec('Proeminência Discursiva — Porter','✦',prose(d.proeminencia),0.20);
+  html += sec('Análise Sintática','🏛️',prose(d.sintaxe),0.25);
+  html += sec('Síntese Exegética','📖',prose(d.sintese),0.30);
   document.getElementById('results').innerHTML = html;
 }
 </script>
